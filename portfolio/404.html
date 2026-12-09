@@ -144,4 +144,72 @@
         transform: translateY(-14px);
       }
       to {
-        opacity: 1
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes sharkPop {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 36px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-top: 44px;
+      }
+      .home-btn {
+        padding: 13px 36px;
+      }
+      .composition {
+        padding-bottom: 115px;
+      }
+      .digits-404 {
+        font-size: clamp(7.8rem, 36vw, 12rem);
+      }
+      .sharky-mascot {
+        width: clamp(210px, 64vw, 290px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-action">
+    <a href="/" class="home-btn">На главную</a>
+  </header>
+
+  <main class="stage">
+    <p class="error-label">ошибка</p>
+    <div class="composition">
+      <div class="digits-404" aria-label="404">404</div>
+      <img src="/sharky-png.png" alt="Удивленная акула — страница не найдена" class="sharky-mascot">
+    </div>
+  </main>
+
+</body>
+</html>
