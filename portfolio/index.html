@@ -2096,5 +2096,540 @@
       }
     });
   </script>
+  
+  <!-- === SHARK ASSISTANT WIDGET === -->
+<style>
+  .ak-bot-wrap {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Всплывающий бабл-подсказка в свёрнутом состоянии */
+  .ak-bot-bubble {
+    background: var(--bg-surface, #FFFFFF);
+    color: var(--ink-primary, #0D1117);
+    border: 1px solid var(--border-line, #DCE2EC);
+    border-radius: 16px 16px 4px 16px;
+    padding: 12px 16px;
+    max-width: 260px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    box-shadow: 0 14px 32px rgba(13, 17, 23, 0.1);
+    cursor: pointer;
+    position: relative;
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ak-bot-bubble.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .ak-bot-bubble-close {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-line, #DCE2EC);
+    color: var(--ink-muted, #7C889A);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* Кнопка-триггер с маскотом */
+  .ak-bot-trigger {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #FFFFFF 0%, #EAF2FF 100%);
+    border: 2px solid var(--accent-blue, #0066FF);
+    box-shadow: 0 14px 30px rgba(0, 102, 255, 0.22);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: visible;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+
+  .ak-bot-trigger:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 18px 36px rgba(0, 102, 255, 0.32);
+  }
+
+  .ak-bot-avatar {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    margin-bottom: 2px;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(13, 17, 23, 0.16));
+    transition: transform 0.25s ease;
+  }
+
+  .ak-bot-trigger:hover .ak-bot-avatar {
+    transform: scale(1.06) rotate(-3deg);
+  }
+
+  .ak-bot-status-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #10B981;
+    border: 2.5px solid #FFFFFF;
+  }
+
+  /* Окно мини-чата */
+  .ak-bot-window {
+    position: fixed;
+    right: 24px;
+    bottom: 114px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    background: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-line, #DCE2EC);
+    border-radius: 22px;
+    box-shadow: 0 24px 54px rgba(13, 17, 23, 0.16);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 95;
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ak-bot-window.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .ak-bot-head {
+    background: var(--ink-primary, #0D1117);
+    color: #FFFFFF;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ak-bot-head-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ak-bot-head-pic {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    object-fit: contain;
+    padding: 2px;
+  }
+
+  .ak-bot-head-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+
+  .ak-bot-head-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #93C5FD;
+    margin-top: 2px;
+  }
+
+  .ak-bot-close {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #FFFFFF;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ak-bot-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .ak-bot-messages {
+    padding: 16px;
+    max-height: 290px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--bg-canvas, #F5F7FA);
+  }
+
+  .ak-msg {
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    max-width: 88%;
+  }
+
+  .ak-msg.bot {
+    background: #FFFFFF;
+    color: var(--ink-primary, #0D1117);
+    border: 1px solid var(--border-line, #DCE2EC);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+  }
+
+  .ak-msg.user {
+    background: var(--accent-blue, #0066FF);
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+  }
+
+  .ak-bot-actions {
+    padding: 12px 14px 14px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border-line, #DCE2EC);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .ak-chip-btn {
+    background: var(--bg-canvas, #F5F7FA);
+    color: var(--ink-primary, #0D1117);
+    border: 1px solid var(--border-line, #DCE2EC);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+  }
+
+  .ak-chip-btn:hover {
+    border-color: var(--accent-blue, #0066FF);
+    color: var(--accent-blue, #0066FF);
+    background: rgba(0, 102, 255, 0.05);
+  }
+
+  .ak-chip-btn.primary {
+    background: var(--accent-blue, #0066FF);
+    color: #FFFFFF;
+    border-color: var(--accent-blue, #0066FF);
+  }
+
+  .ak-chip-btn.primary:hover {
+    background: var(--accent-blue-dark, #0050CC);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 640px) {
+    .ak-bot-wrap {
+      right: 16px;
+      bottom: 16px;
+    }
+    .ak-bot-trigger {
+      width: 66px;
+      height: 66px;
+    }
+    .ak-bot-avatar {
+      width: 72px;
+      height: 72px;
+    }
+    .ak-bot-window {
+      right: 16px;
+      bottom: 94px;
+    }
+  }
+</style>
+
+<div class="ak-bot-wrap" id="akBotWrap">
+  <!-- Бабл-подсказка -->
+  <div class="ak-bot-bubble" id="akBotBubble">
+    <button type="button" class="ak-bot-bubble-close" id="akBubbleClose" aria-label="Скрыть подсказку">✕</button>
+    <span id="akBubbleText">Привет! Подсказать по срокам или формату проекта?</span>
+  </div>
+
+  <!-- Кнопка с маскотом -->
+  <button type="button" class="ak-bot-trigger" id="akBotTrigger" aria-label="Открыть помощника Акулу">
+    <span class="ak-bot-status-dot" aria-hidden="true"></span>
+    <img src="img/mascot/shark-hi.png" alt="Маскот Акула" class="ak-bot-avatar" id="akBotAvatar" onerror="this.src='YT_Avatar.png'">
+  </button>
+</div>
+
+<!-- Окно мини-диалога -->
+<aside class="ak-bot-window" id="akBotWindow" aria-label="Чат с маскотом">
+  <div class="ak-bot-head">
+    <div class="ak-bot-head-info">
+      <img src="img/mascot/shark-hi.png" alt="" class="ak-bot-head-pic" id="akBotHeadPic" onerror="this.src='YT_Avatar.png'">
+      <div>
+        <div class="ak-bot-head-title">Акула-помощник</div>
+        <div class="ak-bot-head-sub">akulov.dev · на связи</div>
+      </div>
+    </div>
+    <button type="button" class="ak-bot-close" id="akBotClose" aria-label="Закрыть чат">✕</button>
+  </div>
+
+  <div class="ak-bot-messages" id="akBotMessages">
+    <div class="ak-msg bot">
+      Привет! Я цифровой напарник Дмитрия. Помогу сориентироваться по услугам, срокам или сразу передам задачу в Telegram. Что планируете запускать?
+    </div>
+  </div>
+
+  <div class="ak-bot-actions" id="akBotActions">
+    <button type="button" class="ak-chip-btn" data-flow="site">Сайт или лендинг</button>
+    <button type="button" class="ak-chip-btn" data-flow="system">Автоматизация / Таблицы</button>
+    <button type="button" class="ak-chip-btn" data-flow="service">Веб-сервис / Админка</button>
+    <button type="button" class="ak-chip-btn primary" data-flow="tg">Написать в Telegram →</button>
+  </div>
+</aside>
+
+<script>
+  (function () {
+    const EMOTIONS = {
+      hi: 'img/mascot/shark-hi.png',
+      work: 'img/mascot/shark-work.png',
+      idea: 'img/mascot/shark-idea.png',
+      love: 'img/mascot/shark-love.png',
+      party: 'img/mascot/shark-party.png'
+    };
+
+    const wrap = document.getElementById('akBotWrap');
+    const trigger = document.getElementById('akBotTrigger');
+    const avatar = document.getElementById('akBotAvatar');
+    const headPic = document.getElementById('akBotHeadPic');
+    const bubble = document.getElementById('akBotBubble');
+    const bubbleText = document.getElementById('akBubbleText');
+    const bubbleClose = document.getElementById('akBubbleClose');
+    const chatWindow = document.getElementById('akBotWindow');
+    const chatClose = document.getElementById('akBotClose');
+    const messagesBox = document.getElementById('akBotMessages');
+    const actionsBox = document.getElementById('akBotActions');
+
+    let isChatOpen = false;
+    let bubbleDismissed = false;
+    let currentEmotion = 'hi';
+
+    function setEmotion(key) {
+      if (!EMOTIONS[key] || currentEmotion === key) return;
+      currentEmotion = key;
+      avatar.src = EMOTIONS[key];
+      headPic.src = EMOTIONS[key];
+    }
+
+    function showBubble(text, emotionKey) {
+      if (isChatOpen || bubbleDismissed) return;
+      if (emotionKey) setEmotion(emotionKey);
+      bubbleText.textContent = text;
+      bubble.classList.add('visible');
+    }
+
+    function hideBubble() {
+      bubble.classList.remove('visible');
+    }
+
+    function toggleChat(forceState) {
+      isChatOpen = typeof forceState === 'boolean' ? forceState : !isChatOpen;
+      chatWindow.classList.toggle('open', isChatOpen);
+      if (isChatOpen) {
+        hideBubble();
+        setEmotion('hi');
+      }
+    }
+
+    // Показываем стартовую подсказку через 2.5 секунды после загрузки
+    setTimeout(() => {
+      showBubble('Привет! Подсказать по формату или срокам запуска?', 'hi');
+    }, 2500);
+
+    // Реакция на скролл по секциям сайта
+    const sectionHints = [
+      { id: 'projects', emotion: 'work', text: 'Кликни на любой кейс — покажу задачу и решение изнутри.' },
+      { id: 'process', emotion: 'idea', text: 'Веду проект в одних руках: от прототипа до рабочего кода.' },
+      { id: 'inhouse', emotion: 'love', text: 'Кстати, PLAN BASE и скрипты делаю как свои продукты.' }
+    ];
+
+    const triggeredSections = new Set();
+    window.addEventListener('scroll', () => {
+      if (isChatOpen || bubbleDismissed) return;
+      const scrollMid = window.scrollY + window.innerHeight * 0.55;
+
+      for (const sec of sectionHints) {
+        if (triggeredSections.has(sec.id)) continue;
+        const el = document.getElementById(sec.id);
+        if (el && scrollMid >= el.offsetTop && scrollMid <= el.offsetTop + el.offsetHeight) {
+          triggeredSections.add(sec.id);
+          showBubble(sec.text, sec.emotion);
+          break;
+        }
+      }
+    }, { passive: true });
+
+    // Реакция на открытие кейса и отправку заявки на странице
+    document.querySelectorAll('[data-open-case]').forEach(el => {
+      el.addEventListener('click', () => setEmotion('love'));
+    });
+
+    const leadForm = document.getElementById('leadForm');
+    if (leadForm) {
+      leadForm.addEventListener('submit', () => {
+        setTimeout(() => {
+          const status = document.getElementById('formStatus');
+          if (status && status.classList.contains('success')) {
+            setEmotion('party');
+            showBubble('Ура! Заявка улетела Дмитрию в Telegram 🎉', 'party');
+          }
+        }, 1200);
+      });
+    }
+
+    // Открытие / закрытие чата
+    trigger.addEventListener('click', () => toggleChat());
+    bubble.addEventListener('click', (e) => {
+      if (e.target === bubbleClose) return;
+      toggleChat(true);
+    });
+    bubbleClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      bubbleDismissed = true;
+      hideBubble();
+    });
+    chatClose.addEventListener('click', () => toggleChat(false));
+
+    // Сценарии диалога внутри мини-чата
+    const flows = {
+      site: {
+        userText: 'Нужен сайт или лендинг',
+        botText: 'Отлично! Делаю лендинги и многостраничные сайты от прототипа до деплоя (чистый код или Tilda). Обычно запуск занимает от 5 до 14 дней.',
+        emotion: 'work',
+        serviceValue: 'Сайт или лендинг под ключ',
+        tgText: 'Привет, Дмитрий! Хочу обсудить разработку сайта/лендинга.'
+      },
+      system: {
+        userText: 'Автоматизация / Google Таблицы',
+        botText: 'Это мой любимый профиль: связываю сайты с Telegram, настраиваю умные Google Таблицы на Apps Script и пишу Python-скрипты под рутину.',
+        emotion: 'idea',
+        serviceValue: 'Автоматизация / Google Таблицы',
+        tgText: 'Привет, Дмитрий! Интересует автоматизация или система на Google Таблицах.'
+      },
+      service: {
+        userText: 'Веб-сервис или админка',
+        botText: 'Соберу лёгкий личный кабинет, витрину или веб-админку на современном стеке с быстрой загрузкой на Cloudflare.',
+        emotion: 'work',
+        serviceValue: 'Веб-интерфейс / админка',
+        tgText: 'Привет, Дмитрий! Хочу обсудить создание веб-интерфейса / мини-сервиса.'
+      },
+      tg: {
+        userText: 'Написать напрямую в Telegram',
+        botText: 'Переключаю на личку @MrWolfrik — Дмитрий отвечает там быстрее всего!',
+        emotion: 'love',
+        tgText: 'Привет, Дмитрий! Пишу с сайта akulov.dev по поводу проекта.'
+      }
+    };
+
+    function appendMsg(text, who) {
+      const div = document.createElement('div');
+      div.className = `ak-msg ${who}`;
+      div.textContent = text;
+      messagesBox.appendChild(div);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    function fillSiteForm(serviceName) {
+      toggleChat(false);
+      setEmotion('party');
+      const select = document.getElementById('clientService');
+      if (select && serviceName) select.value = serviceName;
+      const contactSec = document.getElementById('contact');
+      if (contactSec) {
+        contactSec.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          const nameInput = document.getElementById('clientName');
+          if (nameInput) nameInput.focus();
+        }, 450);
+      }
+    }
+
+    actionsBox.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-flow]');
+      if (!btn) return;
+      const key = btn.dataset.flow;
+      const flow = flows[key];
+      if (!flow) return;
+
+      appendMsg(flow.userText, 'user');
+      setEmotion(flow.emotion);
+
+      setTimeout(() => {
+        appendMsg(flow.botText, 'bot');
+
+        const tgUrl = `https://t.me/MrWolfrik?text=${encodeURIComponent(flow.tgText)}`;
+        if (key === 'tg') {
+          window.open(tgUrl, '_blank', 'noopener');
+        }
+
+        actionsBox.innerHTML = `
+          ${flow.serviceValue ? `<button type="button" class="ak-chip-btn primary" id="akFillFormBtn">Заполнить заявку на сайте</button>` : ''}
+          <a href="${tgUrl}" target="_blank" rel="noopener" class="ak-chip-btn ${!flow.serviceValue ? 'primary' : ''}">Открыть Telegram →</a>
+          <button type="button" class="ak-chip-btn" id="akResetBtn">← Другой вопрос</button>
+        `;
+
+        const fillBtn = document.getElementById('akFillFormBtn');
+        if (fillBtn) {
+          fillBtn.addEventListener('click', () => fillSiteForm(flow.serviceValue));
+        }
+
+        const resetBtn = document.getElementById('akResetBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            setEmotion('hi');
+            actionsBox.innerHTML = `
+              <button type="button" class="ak-chip-btn" data-flow="site">Сайт или лендинг</button>
+              <button type="button" class="ak-chip-btn" data-flow="system">Автоматизация / Таблицы</button>
+              <button type="button" class="ak-chip-btn" data-flow="service">Веб-сервис / Админка</button>
+              <button type="button" class="ak-chip-btn primary" data-flow="tg">Написать в Telegram →</button>
+            `;
+          });
+        }
+      }, 280);
+    });
+  })();
+</script>
+<!-- === /SHARK ASSISTANT WIDGET === -->
+  
 </body>
 </html>
