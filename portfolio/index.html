@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дмитрий Акулов — Веб-дизайнер, разработчик сайтов и цифровых систем</title>
+  <meta name="description" content="Сайты под ключ, веб-интерфейсы, автоматизация на Python и умные Google Таблицы. Инженерный подход к дизайну и разработке.">
+  <meta property="og:title" content="Дмитрий Акулов — Сайты и цифровые системы">
+  <meta property="og:description" content="Проектирую и собираю минималистичные сайты, интерфейсы и системы автоматизации без лишней воды.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F5F6F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #ECEFF3;
+      --ink-primary: #0F172A;
+      --ink-muted: #526071;
+      --accent-blue: #0066FF;
+      --accent-blue-hover: #0052CC;
+      --accent-soft: rgba(0, 102, 255, 0.08);
+      --border-hairline: #DDE2E9;
+      --success-bg: #ECFDF5;
+      --success-ink: #065F46;
+      --error-bg: #FEF2F2;
+      --error-ink: #991B1B;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --container-max: 1200px;
+      --transition-fast: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Manrope', sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 246, 248, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--ink-primary);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.875rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 88px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10B981;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+      max-width: 18ch;
+    }
+
+    .hero-title span {
+      color: var(--accent-blue);
+    }
+
+    .hero-lead {
+      font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+      color: var(--ink-muted);
+      max-width: 56ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-profile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .photo-frame {
+      aspect-ratio: 1 / 1.04;
+      background-color: #0D57D6;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .profile-meta {
+      margin-top: 14px;
+      padding: 0 4px 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      gap: 8px;
+    }
+
+    .profile-meta strong {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .profile-meta span {
+      color: var(--ink-muted);
+      font-size: 0.8125rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+    }
+
+    .section-desc {
+      color: var(--ink-muted);
+      max-width: 46ch;
+      font-size: 1rem;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      color: var(--ink-primary);
+      border-color: var(--ink-muted);
+    }
+
+    .filter-btn.active {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    /* Cases Grid */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .case-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition-fast);
+    }
+
+    .case-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .case-card.hidden {
+      display: none;
+    }
+
+    .case-preview {
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .browser-frame {
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      height: 26px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .browser-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .browser-screen {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      overflow: hidden;
+    }
+
+    .browser-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .screen-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .screen-hint {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .case-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .case-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.8125rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-canvas);
+      color: var(--ink-muted);
+    }
+
+    .tag-accent {
+      background: var(--accent-soft);
+      color: var(--accent-blue);
+      font-weight: 500;
+    }
+
+    .case-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .case-text {
+      color: var(--ink-muted);
+      font-size: 0.9375rem;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .case-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+      gap: 12px;
+    }
+
+    .case-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .case-detail-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .case-detail-btn:hover {
+      text-decoration: underline;
+    }
+
+    .case-ext-link {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .case-ext-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .more-platforms {
+      margin-top: 36px;
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9375rem;
+    }
+
+    .more-platforms span {
+      color: var(--ink-muted);
+    }
+
+    .platform-links {
+      display: flex;
+      gap: 16px;
+      font-weight: 500;
+    }
+
+    .platform-links a {
+      color: var(--accent-blue);
+    }
+
+    .platform-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Services / Approach */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .service-item p {
+      color: var(--ink-muted);
+      font-size: 0.9375rem;
+      margin-bottom: 20px;
+    }
+
+    .service-stack {
+      font-size: 0.8125rem;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* Ecosystem & Blog */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .eco-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .eco-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .eco-card h3 {
+      font-size: 1.125rem;
+      margin-bottom: 6px;
+    }
+
+    .eco-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .eco-handle {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--accent-blue);
+    }
+
+    /* Contact & Lead Form */
+    .contact-section {
+      padding: 88px 0 48px;
+    }
+
+    .contact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      margin-bottom: 16px;
+    }
+
+    .contact-info p {
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+      max-width: 40ch;
+    }
+
+    .direct-tg {
+      padding: 20px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .direct-tg span {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 0.9375rem;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      background: var(--bg-surface);
+      border-color: var(--accent-blue);
+      outline: none;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    /* Honeypot */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .form-status {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-ink);
+    }
+
+    .form-status.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-ink);
+    }
+
+    .footer-bottom {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    /* Case Modal */
+    dialog.case-modal {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 0;
+      max-width: 680px;
+      width: calc(100% - 32px);
+      margin: auto;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16);
+    }
+
+    dialog.case-modal::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .modal-close {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink-primary);
+      font-size: 1.125rem;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .modal-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .modal-block h4 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink-primary);
+    }
+
+    .modal-block p {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    .modal-footer {
+      padding: 20px 28px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .cases-grid, .services-grid, .ecosystem-grid, .contact-card {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .contact-card {
+        padding: 28px 20px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Дмитрий Акулов
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#cases">Кейсы</a>
+        <a href="#services">Компетенции</a>
+        <a href="#blog">Блог и продукты</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary btn-sm">Обсудить проект</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-indicator" aria-hidden="true"></span>
+            Инженер и веб-дизайнер · 4+ года опыта
+          </div>
+          <h1 class="hero-title">
+            Делаю <span>понятные сайты</span> и цифровые системы, которые работают
+          </h1>
+          <p class="hero-lead">
+            Соединяю минималистичный UX/UI-дизайн с инженерной логикой: запускаю коммерческие сайты под ключ, веб-интерфейсы, автоматизацию на Python и готовые системы учета.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Оставить заявку</a>
+            <a href="#cases" class="btn btn-secondary">Смотреть кейсы</a>
+          </div>
+        </div>
+
+        <aside class="hero-profile-card">
+          <div class="photo-frame">
+            <img src="YT_Avatar.png" alt="Дмитрий Акулов — веб-дизайнер и разработчик">
+          </div>
+          <div class="profile-meta">
+            <strong>Дмитрий Акулов</strong>
+            <span>Сайты · UI/UX · Системы</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Избранные кейсы</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Фильтр проектов">
+            <button class="filter-btn active" data-filter="all">Все работы (6)</button>
+            <button class="filter-btn" data-filter="web">Сайты и лендинги</button>
+            <button class="filter-btn" data-filter="systems">Системы и продукты</button>
+            <button class="filter-btn" data-filter="uiux">UI/UX-концепты</button>
+          </div>
+        </div>
+
+        <div class="cases-grid">
+          <!-- Кейс 1: Digital Minsk 2026 -->
+          <article class="case-card" data-category="web" data-case-id="digital-minsk">
+            <div class="case-preview" data-open-case="digital-minsk">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                </div>
+                <div class="browser-screen">
+                  <img src="img/digital-minsk.png" alt="Лендинг конференции Digital Minsk 2026" onerror="this.style.display='none'">
+                  <span class="screen-label">Digital Minsk 2026</span>
+                  <span class="screen-hint">Лендинг IT-конференции · Интерфейсы и маркетинг</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span class="tag tag-accent">Свежий кейс</span>
+                <span class="tag">Конференция</span>
+                <span class="tag">UI/UX и маркетинг</span>
+              </div>
+              <h3 class="case-title">Лендинг для конференции Digital Minsk 2026</h3>
+              <p class="case-text">
+                Промо-сайт профильной конференции с четкой программой потоков, акцентом на спикеров и понятным сценарием регистрации участников.
+              </p>
+              <div class="case-footer">
+                <div class="case-actions">
+                  <button type="button" class="case-detail-btn" data-open-case="digital-minsk">Разбор задачи</button>
+                  <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener" class="case-ext-link">Смотреть на Dprofile</a>
+                </div>
+                <span class="tag">2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Кейс 2: PLAN BASE -->
+          <article class="case-card" data-category="systems web" data-case-id="plan-base">
+            <div class="case-preview" data-open-case="plan-base">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                </div>
+                <div class="browser-screen">
+                  <img src="img/plan-base.png" alt="Витрина цифровых таблиц PLAN BASE" onerror="this.style.display='none'">
+                  <span class="screen-label">plan-base.ru</span>
+                  <span class="screen-hint">Витрина систем в Google Таблицах и автовыдача</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span class="tag tag-accent">Собственный продукт</span>
+                <span class="tag">E-commerce</span>
+                <span class="tag">Автоматизация</span>
+              </div>
+              <h3 class="case-title">PLAN BASE — витрина цифровых систем</h3>
+              <p class="case-text">
+                Спроектировал и запустил магазин готовых систем учета в Google Таблицах: каталог продуктов, онлайн-оплата и автоматическая доставка шаблонов покупателю.
+              </p>
+              <div class="case-footer">
+                <div class="case-actions">
+                  <button type="button" class="case-detail-btn" data-open-case="plan-base">Разбор задачи</button>
+                  <a href="https://plan-base.ru" target="_blank" rel="noopener" class="case-ext-link">Открыть сайт</a>
+                </div>
+                <span class="tag">2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Кейс 3: Пеликен мини-отель -->
+          <article class="case-card" data-category="web" data-case-id="peliken">
+            <div class="case-preview" data-open-case="peliken">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                </div>
+                <div class="browser-screen">
+                  <img src="img/peliken.png" alt="Лендинг мини-отеля Пеликен" onerror="this.style.display='none'">
+                  <span class="screen-label">Мини-отель «Пеликен»</span>
+                  <span class="screen-hint">Сайт гостевого дома · Бронирование номеров</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span class="tag tag-accent">HoReCa / Туризм</span>
+                <span class="tag">Landing Page</span>
+              </div>
+              <h3 class="case-title">Пеликен — сайт мини-отеля</h3>
+              <p class="case-text">
+                Понятный сайт для прямого бронирования номеров без комиссий агрегаторов: галерея атмосферы, прозрачные тарифы и удобная мобильная версия.
+              </p>
+              <div class="case-footer">
+                <div class="case-actions">
+                  <button type="button" class="case-detail-btn" data-open-case="peliken">Разбор задачи</button>
+                  <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener" class="case-ext-link">Смотреть на Dprofile</a>
+                </div>
+                <span class="tag">Dprofile</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Кейс 4: TapTop Online Course -->
+          <article class="case-card" data-category="web" data-case-id="taptop">
+            <div class="case-preview" data-open-case="taptop">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                </div>
+                <div class="browser-screen">
+                  <img src="img/taptop.png" alt="Промо-лендинг курса для TapTop" onerror="this.style.display='none'">
+                  <span class="screen-label">TapTop — Free Online Course</span>
+                  <span class="screen-hint">Образовательный лендинг · Дизайн и верстка</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span class="tag tag-accent">EdTech</span>
+                <span class="tag">Дизайн + верстка</span>
+              </div>
+              <h3 class="case-title">TapTop — промо-лендинг онлайн-курса</h3>
+              <p class="case-text">
+                Промо-страница образовательного интенсива по веб-разработке: модульная структура программы, визуальные акценты и высокая конверсия в регистрацию.
+              </p>
+              <div class="case-footer">
+                <div class="case-actions">
+                  <button type="button" class="case-detail-btn" data-open-case="taptop">Разбор задачи</button>
+                  <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener" class="case-ext-link">Смотреть на Dprofile</a>
+                </div>
+                <span class="tag">Dprofile</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Кейс 5: SoundSphere -->
+          <article class="case-card" data-category="uiux systems" data-case-id="soundsphere">
+            <div class="case-preview" data-open-case="soundsphere">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                </div>
+                <div class="browser-screen">
+                  <img src="img/soundsphere.png" alt="Музыкальное приложение SoundSphere UX/UI" onerror="this.style.display='none'">
+                  <span class="screen-label">SoundSphere UX/UI</span>
+                  <span class="screen-hint">Мобильное музыкальное приложение · 61 лайк на Dprofile</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span class="tag">UI/UX-концепт</span>
+                <span class="tag">Mobile App</span>
+                <span class="tag">Дизайн-система</span>
+              </div>
+              <h3 class="case-title">SoundSphere — интерфейс стримингового сервиса</h3>
+              <p class="case-text">
+                Проектирование мобильного музыкального приложения: библиотека треков, плеер, умные подборки и единая компонентная система экранов.
+              </p>
+              <div class="case-footer">
+                <div class="case-actions">
+                  <button type="button" class="case-detail-btn" data-open-case="soundsphere">Разбор задачи</button>
+                  <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener" class="case-ext-link">Смотреть на Dprofile</a>
+                </div>
+                <span class="tag">Dprofile</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Кейс 6: DECO GLAS -->
+          <article class="case-card" data-category="uiux web" data-case-id="deco-glas">
+            <div class="case-preview" data-open-case="deco-glas">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                </div>
+                <div class="browser-screen">
+                  <img src="img/deco-glas.png" alt="Редизайн корпоративного сайта DECO GLAS" onerror="this.style.display='none'">
+                  <span class="screen-label">DECO GLAS Redesign</span>
+                  <span class="screen-hint">Корпоративный сайт производства · Каталог и B2B</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span class="tag">Редизайн</span>
+                <span class="tag">B2B / Производство</span>
+              </div>
+              <h3 class="case-title">DECO GLAS — редизайн корпоративного сайта</h3>
+              <p class="case-text">
+                Обновление устаревшего сайта производственной компании: структурированный каталог изделий, подача инженерных характеристик и быстрый запрос расчета.
+              </p>
+              <div class="case-footer">
+                <div class="case-actions">
+                  <button type="button" class="case-detail-btn" data-open-case="deco-glas">Разбор задачи</button>
+                  <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener" class="case-ext-link">Смотреть на Dprofile</a>
+                </div>
+                <span class="tag">Dprofile</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="more-platforms">
+          <span>Полный архив из 10+ проектов и дизайн-фрагментов опубликован на дизайн-площадках:</span>
+          <div class="platform-links">
+            <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener">Dprofile (10 кейсов)</a>
+            <a href="https://www.behance.net/Akuloff23" target="_blank" rel="noopener">Behance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Чем могу помочь</h2>
+          <p class="section-desc">
+            Беру задачу целиком: от логики и прототипа до готового кода, интеграции форм и подключения домена.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-item">
+            <div>
+              <h3>Сайты и лендинги под ключ</h3>
+              <p>
+                Проектирую структуру, пишу чистые тексты без воды, собираю адаптивный дизайн и верстку. Сайт быстро открывается на телефонах и готов к запуску рекламы.
+              </p>
+            </div>
+            <div class="service-stack">HTML / CSS / JS · Tilda · Figma · Cloudflare</div>
+          </div>
+
+          <div class="service-item">
+            <div>
+              <h3>Веб-интерфейсы и мини-сервисы</h3>
+              <p>
+                Создаю личные кабинеты, калькуляторы, легкие админ-панели и внутренние инструменты, когда стандартных конструкторов уже не хватает.
+              </p>
+            </div>
+            <div class="service-stack">Cloudflare Workers · Google Apps Script · REST API</div>
+          </div>
+
+          <div class="service-item">
+            <div>
+              <h3>Автоматизация и учет</h3>
+              <p>
+                Навожу порядок в таблицах и рутине: связываю заявки с Telegram-ботами, настраиваю автогенерацию документов и дашборды для бизнеса.
+              </p>
+            </div>
+            <div class="service-stack">Python · Google Sheets · Telegram Bots</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Блог и проекты в работе</h2>
+          <p class="section-desc">
+            Публично делюсь опытом разработки, показываю внутреннюю кухню проектов и делюсь рабочими шаблонами.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <a href="https://t.me/akuloff_dev" target="_blank" rel="noopener" class="eco-card">
+            <div>
+              <h3>Акула в движении</h3>
+              <p>Основной Telegram-канал: заметки инженера и веб-дизайнера про разработку, ИИ-инструменты, сайты и автоматизацию.</p>
+            </div>
+            <span class="eco-handle">@akuloff_dev</span>
+          </a>
+
+          <a href="https://t.me/plan_base_ru" target="_blank" rel="noopener" class="eco-card">
+            <div>
+              <h3>PLAN BASE</h3>
+              <p>Канал и витрина умных Google Таблиц с авторасчетами и дашбордами для личных финансов и бизнеса.</p>
+            </div>
+            <span class="eco-handle">@plan_base_ru</span>
+          </a>
+
+          <div class="eco-card">
+            <div>
+              <h3>Instagram-блог</h3>
+              <p>Короткие разборы кейсов, визуальные решения, закулисье создания сайтов и цифровых продуктов.</p>
+            </div>
+            <span class="eco-handle">@akuloff_dm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <h2>Обсудить задачу</h2>
+            <p>
+              Оставьте заявку прямо здесь — она мгновенно прилетит ко мне в Telegram. Отвечу с оценкой сроков, вариантами реализации и стоимостью.
+            </p>
+            <div class="direct-tg">
+              <span>Удобнее написать напрямую в мессенджер?</span>
+              <a href="https://t.me/MrWolfrik" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Написать @MrWolfrik</a>
+            </div>
+          </div>
+
+          <form class="lead-form" id="leadForm" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Ваш сайт</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="clientName">Ваше имя</label>
+                <input type="text" id="clientName" name="name" placeholder="Алексей" required>
+              </div>
+              <div class="field">
+                <label for="clientContact">Telegram или телефон</label>
+                <input type="text" id="clientContact" name="contact" placeholder="@username или +7 900 000-00-00" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="clientService">Что нужно сделать</label>
+              <select id="clientService" name="service">
+                <option value="Сайт или лендинг под ключ">Сайт или лендинг под ключ</option>
+                <option value="Веб-интерфейс / админка">Веб-интерфейс / мини-сервис</option>
+                <option value="Автоматизация / Google Таблицы">Автоматизация / Google Таблицы</option>
+                <option value="Другая задача">Другая задача</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="clientDetails">Коротко о проекте</label>
+              <textarea id="clientDetails" name="details" placeholder="Ниша бизнеса, примерные сроки или ссылка на текущий сайт"></textarea>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Отправить заявку</button>
+              <span class="form-note">Отвечаю в течение дня</span>
+            </div>
+          </form>
+        </div>
+
+        <footer class="footer-bottom">
+          <span>© 2026 Дмитрий Акулов</span>
+          <div class="footer-links">
+            <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener">Dprofile</a>
+            <a href="https://www.behance.net/Akuloff23" target="_blank" rel="noopener">Behance</a>
+            <a href="https://t.me/akuloff_dev" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://plan-base.ru" target="_blank" rel="noopener">PLAN BASE</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальное окно подробного разбора кейса -->
+  <dialog class="case-modal" id="caseModal" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div>
+        <div class="case-tags" id="modalTags" style="margin-bottom: 8px;"></div>
+        <h3 class="case-title" id="modalTitle" style="margin-bottom: 0;">Название кейса</h3>
+      </div>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть окно">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-block">
+        <h4>Задача</h4>
+        <p id="modalTask"></p>
+      </div>
+      <div class="modal-block">
+        <h4>Решение</h4>
+        <p id="modalSolution"></p>
+      </div>
+      <div class="modal-block">
+        <h4>Результат и стек</h4>
+        <p id="modalResult"></p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary btn-sm" id="modalDiscussBtn">Обсудить похожий проект</button>
+      <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" id="modalExtLink">Открыть оригинал кейса</a>
+    </div>
+  </dialog>
+
+  <script>
+    // Вставь сюда URL своего Cloudflare Worker после деплоя
+    const WORKER_URL = 'https://portfolio-leads.dima-akulov-1999.workers.dev';
+
+    // Фильтрация кейсов
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const caseCards = document.querySelectorAll('.case-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        caseCards.forEach((card) => {
+          const categories = card.dataset.category.split(' ');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Данные для модального окна кейсов
+    const casesData = {
+      'digital-minsk': {
+        title: 'Лендинг для конференции Digital Minsk 2026',
+        tags: ['2026', 'Интерфейсы и маркетинг', 'Landing Page'],
+        task: 'Спроектировать промо-сайт крупной digital-конференции, который удерживает внимание аудитории, структурирует плотную программу выступлений и подводит к покупке билета.',
+        solution: 'Выстроил четкую модульную сетку с крупной акцентной типографикой, развел потоки докладов по понятным карточкам и вынес ключевые триггеры доверия (спикеры, формат, нетворкинг) на первые экраны.',
+        result: 'Готовый дизайн-макет и адаптивная система экранов для десктопа и мобильных устройств. Опубликован на Dprofile.',
+        link: 'https://dprofile.ru/akuloff.creative',
+        linkText: 'Смотреть на Dprofile'
+      },
+      'plan-base': {
+        title: 'PLAN BASE — витрина цифровых систем',
+        tags: ['Собственный продукт', 'E-commerce', 'Google Apps Script'],
+        task: 'Запустить самостоятельный онлайн-магазин шаблонов Google Таблиц с минимальными затратами на поддержку и полной автоматизацией выдачи файлов после оплаты.',
+        solution: 'Спроектировал минималистичную витрину с фокусом на пользу каждого шаблона, подключил прием платежей и написал скрипт автоматической отправки копии таблицы покупателю сразу после транзакции.',
+        result: 'Работающий коммерческий проект plan-base.ru с нулевой ручной рутиной при обработке заказов.',
+        link: 'https://plan-base.ru',
+        linkText: 'Открыть plan-base.ru'
+      },
+      'peliken': {
+        title: 'Пеликен — сайт мини-отеля',
+        tags: ['HoReCa', 'Landing Page', 'UI/UX'],
+        task: 'Создать легкий и вызывающий доверие сайт мини-отеля, чтобы гости бронировали номера напрямую, минуя комиссии сервисов бронирования.',
+        solution: 'Сделал ставку на атмосферу, крупную подачу фотографий номеров и прозрачную сетку условий проживания. Убрал лишние шаги между просмотром номера и заявкой.',
+        result: 'Адаптивный лендинг, ориентированный на быстрое принятие решения со смартфона.',
+        link: 'https://dprofile.ru/akuloff.creative',
+        linkText: 'Смотреть на Dprofile'
+      },
+      'taptop': {
+        title: 'TapTop — промо-лендинг онлайн-курса',
+        tags: ['EdTech', 'Дизайн и верстка', 'Конверсия'],
+        task: 'Упаковать бесплатный образовательный курс в структурированный лендинг, понятный новичкам в веб-дизайне и разработке.',
+        solution: 'Разбил программу обучения на наглядные этапы, добавил визуальные превью результатов учеников и расставил акценты на бесплатном старте без перегруза текста.',
+        result: 'Промо-страница, готовая к трафику, опубликованная в портфолио Dprofile.',
+        link: 'https://dprofile.ru/akuloff.creative',
+        linkText: 'Смотреть на Dprofile'
+      },
+      'soundsphere': {
+        title: 'SoundSphere — интерфейс музыкального приложения',
+        tags: ['Mobile App UX/UI', 'Дизайн-система', '61 лайк на Dprofile'],
+        task: 'Разработать удобный интерфейс мобильного аудио-стриминга с акцентом на быстрый доступ к любимым трекам и визуальную чистоту.',
+        solution: 'Собрал библиотеку UI-компонентов, продумал сценарии навигации, экран плеера и персонализированные подборки без визуального шума.',
+        result: 'Один из самых популярных кейсов в профиле Dprofile (830+ просмотров, 61 лайк).',
+        link: 'https://dprofile.ru/akuloff.creative',
+        linkText: 'Смотреть на Dprofile'
+      },
+      'deco-glas': {
+        title: 'DECO GLAS — редизайн корпоративного сайта',
+        tags: ['B2B', 'Редизайн', 'Каталог'],
+        task: 'Переосмыслить устаревший сайт производственной компании, упростить навигацию по ассортименту и повысить доверие корпоративных заказчиков.',
+        solution: 'Переработал архитектуру каталога, упорядочил технические параметры продукции и добавил понятные точки входа для расчета стоимости заказа.',
+        result: 'Современный B2B-интерфейс с рекордным охватом просмотров в профиле (880+ просмотров).',
+        link: 'https://dprofile.ru/akuloff.creative',
+        linkText: 'Смотреть на Dprofile'
+      }
+    };
+
+    const modal = document.getElementById('caseModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalTags = document.getElementById('modalTags');
+    const modalTask = document.getElementById('modalTask');
+    const modalSolution = document.getElementById('modalSolution');
+    const modalResult = document.getElementById('modalResult');
+    const modalExtLink = document.getElementById('modalExtLink');
+    const modalDiscussBtn = document.getElementById('modalDiscussBtn');
+    const modalClose = document.getElementById('modalClose');
+    let activeCaseTitle = '';
+
+    document.querySelectorAll('[data-open-case]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const id = trigger.dataset.openCase;
+        const item = casesData[id];
+        if (!item) return;
+
+        activeCaseTitle = item.title;
+        modalTitle.textContent = item.title;
+        modalTags.innerHTML = item.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+        modalTask.textContent = item.task;
+        modalSolution.textContent = item.solution;
+        modalResult.textContent = item.result;
+        modalExtLink.href = item.link;
+        modalExtLink.textContent = item.linkText;
+
+        modal.showModal();
+      });
+    });
+
+    modalDiscussBtn.addEventListener('click', () => {
+      modal.close();
+      const detailsField = document.getElementById('clientDetails');
+      if (detailsField && activeCaseTitle) {
+        detailsField.value = `Интересует проект по аналогии с кейсом «${activeCaseTitle}». `;
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('clientName').focus(), 400);
+    });
+
+    modalClose.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    // Отправка заявки через Cloudflare Worker
+    const leadForm = document.getElementById('leadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+
+    function showStatus(type, message) {
+      formStatus.className = `form-status ${type}`;
+      formStatus.textContent = message;
+    }
+
+    leadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formStatus.className = 'form-status';
+
+      const formData = new FormData(leadForm);
+      const payload = {
+        name: String(formData.get('name') || '').trim(),
+        contact: String(formData.get('contact') || '').trim(),
+        service: String(formData.get('service') || '').trim(),
+        details: String(formData.get('details') || '').trim(),
+        website: String(formData.get('website') || '').trim(),
+      };
+
+      if (!payload.name || !payload.contact) {
+        showStatus('error', 'Заполните имя и удобный контакт для связи (Telegram или телефон).');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Отправка...';
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await res.json();
+
+        if (!res.ok || !result.ok) {
+          throw new Error(result.error || 'Ошибка отправки');
+        }
+
+        leadForm.reset();
+        showStatus('success', 'Заявка отправлена! Я получил уведомление в Telegram и скоро свяжусь с вами.');
+      } catch (err) {
+        showStatus(
+          'error',
+          'Не удалось отправить через форму. Напишите напрямую в Telegram @MrWolfrik — отвечу там быстрее.'
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  </script>
+</body>
+</html>
