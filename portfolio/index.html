@@ -14,8 +14,6 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Дмитрий Акулов">
   <meta property="og:url" content="https://akulov-portfolio.dima-akulov-1999.workers.dev/">
-  <meta property="og:title" content="Дмитрий Акулов — Сайты, дизайн и цифровые системы">
-  <meta property="og:description" content="От идеи до запуска в одних руках: минималистичные сайты, интерфейсы и автоматизация рутины.">
   <meta property="og:image" content="https://akulov-portfolio.dima-akulov-1999.workers.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,7 +23,6 @@
   <meta name="twitter:title" content="Дмитрий Акулов — Сайты, дизайн и цифровые системы">
   <meta name="twitter:description" content="От идеи до запуска в одних руках: минималистичные сайты, интерфейсы и автоматизация рутины.">
   <meta name="twitter:image" content="https://akulov-portfolio.dima-akulov-1999.workers.dev/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1309,6 +1306,95 @@
         scroll-behavior: auto !important;
       }
     }
+	
+	/* Checkbox & Legal Links */
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .text-link {
+      color: var(--accent-blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .text-link:hover {
+      color: var(--accent-blue-dark);
+    }
+
+    /* Privacy Modal Typography */
+    .legal-scroll {
+      max-height: 62vh;
+      overflow-y: auto;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .legal-scroll h4 {
+      font-size: 1rem;
+      color: var(--ink-primary);
+      margin-top: 6px;
+    }
+
+    /* Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 440px;
+      margin-left: auto;
+      z-index: 60;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: 0 16px 36px rgba(13, 17, 23, 0.12);
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cookie-banner.visible {
+      display: flex;
+    }
+
+    .cookie-banner p {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .cookie-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+	
   </style>
 </head>
 <body>
@@ -1790,6 +1876,14 @@
               <label for="clientDetails">Коротко о задаче</label>
               <textarea id="clientDetails" name="details" placeholder="Расскажите о проекте, сроках или оставьте ссылку на текущий сайт"></textarea>
             </div>
+			
+			<label class="consent-row" for="clientConsent">
+              <input type="checkbox" id="clientConsent" name="consent" required>
+              <span>
+                Соглашаюсь на обработку персональных данных в соответствии с
+                <button type="button" class="text-link" data-open-privacy>Политикой конфиденциальности</button>
+              </span>
+            </label>
 
             <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
@@ -1801,7 +1895,10 @@
         </div>
 
         <footer class="footer">
-          <span>© 2026 Дмитрий Акулов</span>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+            <span>© 2026 Дмитрий Акулов</span>
+            <button type="button" class="text-link" data-open-privacy>Политика конфиденциальности</button>
+          </div>
           <div class="footer-socials">
             <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener">Dprofile</a>
             <a href="https://www.behance.net/Akuloff23" target="_blank" rel="noopener">Behance</a>
@@ -1841,6 +1938,56 @@
       <a href="https://dprofile.ru/akuloff.creative" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="modalExtLink">Открыть кейс</a>
     </div>
   </dialog>
+  
+  <!-- Модальное окно Политики конфиденциальности -->
+  <dialog class="case-modal" id="privacyModal" aria-labelledby="privacyTitle">
+    <div class="modal-head">
+      <div>
+        <span class="mono" style="color: var(--accent-blue); display: block; margin-bottom: 6px;">Редакция от 09.12.2026</span>
+        <h3 id="privacyTitle" style="font-size: 1.375rem;">Политика конфиденциальности</h3>
+      </div>
+      <button type="button" class="modal-close" id="privacyClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="legal-scroll">
+      <p>
+        Настоящая Политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и меры по обеспечению безопасности персональных данных, предпринимаемые Акуловым Дмитрием Борисовичем (далее — Оператор).
+      </p>
+
+      <h4>1. Какие данные собираются</h4>
+      <p>
+        При заполнении формы обратной связи на сайте Пользователь добровольно предоставляет: имя, контактные данные (никнейм в мессенджере Telegram или номер телефона), а также сведения о проекте, указанные в комментарии. Кроме того, на сайте может происходить сбор обезличенных данных о посетителях (в т.ч. файлов cookie) с помощью сервисов интернет-статистики.
+      </p>
+
+      <h4>2. Цели обработки персональных данных</h4>
+      <p>
+        Обработка данных осуществляется исключительно для связи с Пользователем, обсуждения условий сотрудничества, оценки сроков и стоимости разработки, а также для улучшения работы сайта.
+      </p>
+
+      <h4>3. Порядок хранения и передачи данных</h4>
+      <p>
+        Данные из формы заявки передаются по защищенному протоколу HTTPS в личный рабочий канал Оператора в Telegram для оперативного ответа. Оператор не передает персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ.
+      </p>
+
+      <h4>4. Права Пользователя и отзыв согласия</h4>
+      <p>
+        Пользователь может в любой момент актуализировать или отозвать согласие на обработку своих персональных данных, направив сообщение Оператору в Telegram: <a href="https://t.me/MrWolfrik" target="_blank" rel="noopener" class="text-link">@MrWolfrik</a>.
+      </p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary btn-sm" id="privacyAcceptBtn">Понятно, закрыть</button>
+    </div>
+  </dialog>
+
+  <!-- Уведомление об использовании Cookie -->
+  <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление о файлах cookie">
+    <p>
+      Этот сайт использует файлы cookie и сервисы аналитики, чтобы корректно работать и становиться удобнее. Продолжая пользоваться сайтом, вы соглашаетесь с
+      <button type="button" class="text-link" data-open-privacy>Политикой конфиденциальности</button>.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-dark btn-sm" id="cookieAcceptBtn">Хорошо</button>
+    </div>
+  </aside>
 
   <script>
     const WORKER_URL = 'https://portfolio-leads.dima-akulov-1999.workers.dev';
@@ -2060,6 +2207,12 @@
         details: String(formData.get('details') || '').trim(),
         website: String(formData.get('website') || '').trim(),
       };
+	  
+	  const consentChecked = document.getElementById('clientConsent').checked;
+      if (!consentChecked) {
+        showStatus('error', 'Подтвердите согласие на обработку персональных данных перед отправкой.');
+        return;
+      }
 
       if (!payload.name || !payload.contact) {
         showStatus('error', 'Заполните имя и удобный контакт для связи (Telegram или телефон).');
@@ -2095,6 +2248,36 @@
         submitBtn.textContent = originalText;
       }
     });
+	
+	// 5. Модальное окно Политики конфиденциальности
+    const privacyModal = document.getElementById('privacyModal');
+    const privacyClose = document.getElementById('privacyClose');
+    const privacyAcceptBtn = document.getElementById('privacyAcceptBtn');
+
+    document.querySelectorAll('[data-open-privacy]').forEach((btn) => {
+      btn.addEventListener('click', () => privacyModal.showModal());
+    });
+
+    privacyClose.addEventListener('click', () => privacyModal.close());
+    privacyAcceptBtn.addEventListener('click', () => privacyModal.close());
+    privacyModal.addEventListener('click', (e) => {
+      if (e.target === privacyModal) privacyModal.close();
+    });
+
+    // 6. Уведомление об использовании Cookie
+    const cookieBanner = document.getElementById('cookieBanner');
+    const cookieAcceptBtn = document.getElementById('cookieAcceptBtn');
+    const COOKIE_STORAGE_KEY = 'akulov_cookie_consent_v1';
+
+    if (!localStorage.getItem(COOKIE_STORAGE_KEY)) {
+      cookieBanner.classList.add('visible');
+    }
+
+    cookieAcceptBtn.addEventListener('click', () => {
+      localStorage.setItem(COOKIE_STORAGE_KEY, 'accepted');
+      cookieBanner.classList.remove('visible');
+    });
+	
   </script>
   
   <!-- === SHARK ASSISTANT WIDGET === -->
