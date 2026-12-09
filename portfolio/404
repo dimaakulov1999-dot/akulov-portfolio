@@ -1,8 +1,0 @@
-<div style="width: 1920px; height: 1080px; position: relative; background: linear-gradient(180deg, #0359D8 0%, #5CB2FD 100%); overflow: hidden">
-  <div style="left: 304px; top: 75px; position: absolute; color: white; font-size: 700px; font-family: Manrope; font-weight: 700; word-wrap: break-word">404</div>
-  <div style="width: 385px; height: 86px; padding: 10px; left: 767px; top: 107px; position: absolute; background: white; border-radius: 100px; justify-content: center; align-items: center; gap: 10px; display: inline-flex">
-    <div style="color: #045AD8; font-size: 29.44px; font-family: Manrope; font-weight: 700; word-wrap: break-word">На главную</div>
-  </div>
-  <div style="left: 915px; top: 247px; position: absolute; color: white; font-size: 24px; font-family: Manrope; font-weight: 700; word-wrap: break-word">ошибка</div>
-  <img style="width: 600px; height: 1123px; left: 660px; top: 380px; position: absolute" src="/img/sharky-png.png" />
-</div>
