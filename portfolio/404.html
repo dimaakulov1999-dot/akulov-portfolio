@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Ошибка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: linear-gradient(180deg, #0359D8 0%, #5CB2FD 100%);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      color: #ffffff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Огромные 404 строго по центру и близко к верху, как в макете */
+    .bg-code {
+      position: absolute;
+      top: 4vh;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(150px, 36vw, 680px);
+      line-height: 0.88;
+      color: #ffffff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    /* Кнопка и слово «ошибка» поверх верхней части нуля */
+    .top-actions {
+      position: relative;
+      z-index: 3;
+      margin-top: clamp(48px, 9vh, 110px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(20px, 4.5vh, 52px);
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 1.4vw, 24px) clamp(36px, 4.5vw, 84px);
+      background: #ffffff;
+      color: #045AD8;
+      text-decoration: none;
+      border-radius: 100px;
+      font-size: clamp(18px, 1.6vw, 30px);
+      line-height: 1;
+      box-shadow: 0 10px 30px rgba(3, 89, 216, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(3, 89, 216, 0.35);
+    }
+
+    .error-label {
+      font-size: clamp(16px, 1.3vw, 24px);
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(3, 89, 216, 0.35);
+    }
+
+    /* Акула: прижата к нижнему краю, уходит за пределы экрана вниз, как в макете */
+    .shark-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(280px, 31vw, 600px);
+      height: 65vh; /* Обрезает нижнюю половину картинки краем экрана */
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .shark-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Адаптив под мобильные экраны */
+    @media (max-width: 768px) {
+      .bg-code {
+        top: 15vh;
+        font-size: 40vw;
+      }
+      .top-actions {
+        margin-top: 7vh;
+        gap: 24px;
+      }
+      .shark-wrap {
+        width: 82vw;
+        height: 56vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-code" aria-hidden="true">404</div>
+
+  <div class="top-actions">
+    <a href="/" class="btn-home">На главную</a>
+    <div class="error-label">ошибка</div>
+  </div>
+
+  <div class="shark-wrap">
+    <!-- Укажи здесь правильный путь к твоей картинке акулы -->
+    <img src="shark.png" alt="404">
+  </div>
+
+</body>
+</html>
