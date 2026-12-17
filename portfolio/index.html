@@ -1566,6 +1566,24 @@
         </div>
 
         <div class="projects-index">
+           <article class="project-row" data-category="web systems" data-open-case="zefir-olka">
+             <span class="proj-num mono">007 /</span>
+             <div class="proj-main">
+                <h3>ЗефирОлька — домашние десерты</h3>
+                <p>Сайт-витрина кондитера с корзиной, оформлением заказа в MAX / Telegram и веб-админкой</p>
+             </div>
+             <div class="proj-meta">
+               <span class="chip chip-blue">2026</span>
+               <span class="chip">E-commerce</span>
+               <span class="chip">Веб-админка</span>
+             </div>
+             <div class="proj-thumb">
+               <img src="img/zefir-olka.png" alt="ЗефирОлька — сайт домашних десертов" onerror="this.style.display='none'">
+               <span>Превью кейса 007</span>
+             </div>
+            </article>
+
+			
           <article class="project-row" data-category="web" data-open-case="digital-minsk">
             <span class="proj-num mono">001 /</span>
             <div class="proj-main">
@@ -2038,6 +2056,14 @@
 
     // 1. Интерактивный Hero-переключатель
     const stageItems = [
+       {
+         id: 'zefir-olka',
+         tag: 'E-commerce и веб-админка · 2026',
+         title: 'ЗефирОлька — витрина домашних десертов',
+         desc: 'Каталог с фильтрами, корзина с авторасчетом предоплаты 50%, отправка заказа в MAX и Telegram (без VPN) и собственная веб-админка на Cloudflare.',
+         img: 'img/zefir-olka.png'
+        },
+		
       {
         id: 'digital-minsk',
         tag: 'UI/UX дизайн и маркетинг · 2026',
@@ -2115,7 +2141,16 @@
 
     // 3. Модальное окно кейсов
     const casesData = {
-      'digital-minsk': {
+        'zefir-olka': {
+         title: 'ЗефирОлька — сайт-витрина домашних десертов',
+         tags: ['2026', 'E-commerce', 'Cloudflare Workers', 'Веб-админка'],
+         task: 'Упаковать домашнюю кондитерскую в понятный и аппетитный сайт с каталогом десертов, прозрачными условиями заказа (сроки, предоплата 50%, доставка) и удобным приемом заявок без сложных интернет-магазинов и ежемесячной платы за SaaS-платформы.',
+         solution: 'Спроектировал теплый минималистичный интерфейс с фильтрацией ассортимента, подробными карточками десертов и умной корзиной: клиент выбирает наборы, дату, способ получения (самовывоз или доставка), отмечает нужен ли чек, а сайт сам считает сумму с предоплатой 50% и формирует готовый текст заказа для отправки в MAX (без VPN), Telegram или копирования в один клик. Для управления ассортиментом собрана легкая веб-админка на Cloudflare Workers.',
+         result: 'Запущен рабочий коммерческий сайт zefir-olka.ru с подключенной Яндекс.Метрикой и нулевыми расходами на хостинг.',
+         link: 'https://zefir-olka.ru/',
+         linkText: 'Открыть zefir-olka.ru'
+        },
+		'digital-minsk': {
         title: 'Лендинг для конференции Digital Minsk 2026',
         tags: ['2026', 'Интерфейсы и маркетинг', 'Landing Page'],
         task: 'Спроектировать промо-сайт крупной digital-конференции, который удерживает внимание аудитории, структурирует плотную программу выступлений и подводит к покупке билета.',
