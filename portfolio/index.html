@@ -13,8 +13,8 @@
   <!-- OpenGraph / Telegram / VK -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Дмитрий Акулов">
-  <meta property="og:url" content="https://akulov-portfolio.dima-akulov-1999.workers.dev/">
-  <meta property="og:image" content="https://akulov-portfolio.dima-akulov-1999.workers.dev/og-image.png">
+  <meta property="og:url" content="https://akuloff-dev.ru/">
+  <meta property="og:image" content="https://akuloff-dev.ru/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Дмитрий Акулов — Сайты, дизайн и цифровые системы">
   <meta name="twitter:description" content="От идеи до запуска в одних руках: минималистичные сайты, интерфейсы и автоматизация рутины.">
-  <meta name="twitter:image" content="https://akulov-portfolio.dima-akulov-1999.workers.dev/og-image.png">
+  <meta name="twitter:image" content="https://akuloff-dev.ru/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1511,7 +1511,7 @@
             </div>
             <div class="stage-footer">
               <button type="button" class="btn btn-dark btn-sm" id="stageOpenBtn" data-open-case="digital-minsk">Открыть разбор</button>
-              <a href="#projects" class="mono" style="color: var(--accent-blue);">Смотреть все 6 кейсов ↓</a>
+              <a href="#projects" class="mono" style="color: var(--accent-blue);">Смотреть все 7 кейсов ↓</a>
             </div>
           </div>
         </div>
@@ -1564,7 +1564,7 @@
             <button type="button" class="pill-btn" data-filter="uiux">UI/UX-концепты</button>
           </div>
         </div>
-		  
+		  <div class="projects-index">
           <article class="project-row" data-category="web" data-open-case="digital-minsk">
             <span class="proj-num mono">001 /</span>
             <div class="proj-main">
@@ -1662,8 +1662,7 @@
               <span>Превью кейса 006</span>
             </div>
           </article>
-        </div>
-
+			  
           <article class="project-row" data-category="web systems" data-open-case="zefir-olka">
              <span class="proj-num mono">007 /</span>
              <div class="proj-main">
@@ -1680,6 +1679,7 @@
                <span>Превью кейса 007</span>
              </div>
             </article>
+		</div>
 
         <div style="margin-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
           <span class="mono" style="color: var(--ink-muted);">Кликните на любую строку, чтобы открыть разбор задачи и решения</span>
@@ -2053,6 +2053,7 @@
     });
 
     // 1. Интерактивный Hero-переключатель
+	  const stageItems = [
       {
         id: 'digital-minsk',
         tag: 'UI/UX дизайн и маркетинг · 2026',
@@ -2080,14 +2081,7 @@
         title: 'DECO GLAS — корпоративный сайт завода',
         desc: 'Переработка сложного производственного каталога в понятный B2B-инструмент для инженеров и оптовых заказчиков.',
         img: 'img/deco-glas.png'
-      },
-       {
-         id: 'zefir-olka',
-         tag: 'E-commerce и веб-админка · 2026',
-         title: 'ЗефирОлька — витрина домашних десертов',
-         desc: 'Каталог с фильтрами, корзина с авторасчетом предоплаты 50%, отправка заказа в MAX и Telegram (без VPN) и собственная веб-админка на Cloudflare.',
-         img: 'img/zefir-olka.png'
-        }
+      }
     ];
 
     const stageTabs = document.querySelectorAll('.showcase-tab');
