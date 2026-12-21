@@ -1412,6 +1412,181 @@
         justify-content: flex-start;
       }
     }
+
+	  /* Reviews Section (Screenshots Masonry + Video) */
+.reviews-video-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 32px;
+  box-shadow: 0 18px 40px rgba(13, 17, 23, 0.04);
+}
+
+.review-video-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0D1117;
+  aspect-ratio: 9 / 16;
+  max-height: 460px;
+  width: 100%;
+  border: 1px solid var(--border-line);
+}
+
+.review-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.review-video-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.review-video-quote {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.review-video-desc {
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  max-width: 56ch;
+}
+
+.review-video-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-line);
+}
+
+.review-stars {
+  color: #F59E0B;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+/* Сетка скриншотов (Masonry через CSS columns) */
+.reviews-masonry {
+  column-count: 3;
+  column-gap: 20px;
+}
+
+.review-shot {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px rgba(13, 17, 23, 0.03);
+}
+
+.review-shot:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 102, 255, 0.08);
+}
+
+.review-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Лайтбокс для увеличения скриншота по клику */
+dialog.shot-lightbox {
+  border: none;
+  background: transparent;
+  padding: 16px;
+  max-width: 92vw;
+  max-height: 92vh;
+  margin: auto;
+  outline: none;
+}
+
+dialog.shot-lightbox::backdrop {
+  background: rgba(13, 17, 23, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-inner img {
+  max-width: 100%;
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  background: #FFFFFF;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(13, 17, 23, 0.8);
+  color: #FFFFFF;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+@media (max-width: 1024px) {
+  .reviews-masonry {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .reviews-video-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 24px;
+  }
+  .review-video-frame {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .reviews-masonry {
+    column-count: 1;
+  }
+}
 	  	  
   </style>
 
@@ -1882,6 +2057,85 @@
       </div>
     </section>
 
+<!-- Reviews -->
+<section id="reviews" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Отзывы клиентов</h2>
+      </div>
+      <p class="section-sub">Оригинальные скриншоты отзывов и видеоотклик. Нажмите на любой скриншот, чтобы открыть крупнее.</p>
+    </div>
+
+    <!-- Главный блок с видеоотзывом -->
+    <div class="reviews-video-card">
+      <div class="review-video-frame">
+        <video src="img/reviews/video_1.mp4" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="review-video-content">
+        <span class="chip chip-blue" style="align-self: flex-start;">Видеоотзыв · Постоянный клиент</span>
+        <blockquote class="review-video-quote">
+          «Дима разработал наикрутейшие сайты, помог в разработке дизайна и упаковки коммерческого предложения. Рекомендую его всем, кто любит и ценит свой бизнес!»
+        </blockquote>
+        <p class="review-video-desc">
+          Работаем не первый месяц: запускали сайты для клиники и группы компаний (СВ-Стом / YKGROUP), а также упаковывали презентационные материалы и КП.
+        </p>
+        <div class="review-video-meta">
+          <span class="mono" style="color: var(--ink-primary); font-weight: 500;">Разработка сайтов · Дизайн · КП</span>
+          <span class="review-stars" aria-label="5 из 5">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Сетка оригинальных скриншотов -->
+    <div class="reviews-masonry">
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_15.png">
+        <img src="img/reviews/Screenshot_15.png" alt="Отзыв BrandArchitect" loading="lazy">
+      </figure>
+
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_3.png">
+        <img src="img/reviews/Screenshot_3.png" alt="Отзыв vam0108" loading="lazy">
+      </figure>
+
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_6.png">
+        <img src="img/reviews/Screenshot_6.png" alt="Отзыв alenaman" loading="lazy">
+      </figure>
+
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_12.png">
+        <img src="img/reviews/Screenshot_12.png" alt="Отзыв rumpelbroke" loading="lazy">
+      </figure>
+
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_13.png">
+        <img src="img/reviews/Screenshot_13.png" alt="Отзыв rayt7" loading="lazy">
+      </figure>
+
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_4.png">
+        <img src="img/reviews/Screenshot_4.png" alt="Отзыв DeAngelis_production" loading="lazy">
+      </figure>
+
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_14.png">
+        <img src="img/reviews/Screenshot_14.png" alt="Отзыв Dimasfer" loading="lazy">
+      </figure>
+
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_16.png">
+        <img src="img/reviews/Screenshot_16.png" alt="Отзыв danilatixomirov0" loading="lazy">
+      </figure>
+
+      <figure class="review-shot" data-zoom-img="img/reviews/Screenshot_5.png">
+        <img src="img/reviews/Screenshot_5.png" alt="Повторный отзыв alenaman" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Лайтбокс для увеличения скриншотов -->
+<dialog class="shot-lightbox" id="shotLightbox" aria-label="Увеличенный скриншот отзыва">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
+  <div class="lightbox-inner">
+    <img src="" alt="Отзыв клиента" id="lightboxImg">
+  </div>
+</dialog>
+	  
     <!-- Contact Form -->
     <section id="contact" class="contact-section">
       <div class="container">
@@ -2872,6 +3126,26 @@
       }, 280);
     });
   })();
+
+// 7. Лайтбокс для скриншотов отзывов
+const shotLightbox = document.getElementById('shotLightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+
+if (shotLightbox && lightboxImg) {
+  document.querySelectorAll('[data-zoom-img]').forEach((item) => {
+    item.addEventListener('click', () => {
+      lightboxImg.src = item.dataset.zoomImg;
+      shotLightbox.showModal();
+    });
+  });
+
+  lightboxClose.addEventListener('click', () => shotLightbox.close());
+  shotLightbox.addEventListener('click', (e) => {
+    if (e.target === shotLightbox) shotLightbox.close();
+  });
+}	
+
 </script>
 <!-- === /SHARK ASSISTANT WIDGET === -->
   
